@@ -1,20 +1,66 @@
 ---
 export const prerender = true;
-
 import Layout from '../../layouts/Layout.astro';
 import GpaCalculator from '../../components/tools/GpaCalculator.jsx';
 ---
 
-<Layout 
-  title="GPA Calculator" 
-  description="Calculate your semester GPA easily with StudyNova's free GPA Calculator."
+<Layout
+  title="GPA Calculator — How to Calculate Your GPA | StudyNova"
+  description="Calculate your semester GPA from letter grades and credit hours. Free unweighted GPA calculator with the formula, grade points and a worked example."
 >
-  <div class="max-w-4xl mx-auto py-12">
+  <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6">
     <div class="text-center mb-12">
       <h1 class="text-4xl md:text-5xl font-extrabold text-navy mb-4">GPA Calculator</h1>
       <p class="text-xl text-gray-600">Track your academic progress and aim higher.</p>
     </div>
-    
+
     <GpaCalculator client:only="react" />
+
+    <div class="mt-16 prose prose-blue max-w-none">
+      <h2 class="text-2xl font-bold text-navy mb-4">How do I calculate my GPA?</h2>
+      <p class="text-gray-600 mb-4">
+        Multiply each course's grade points by its credit hours, add those up, then divide by your total
+        credit hours:
+      </p>
+      <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
+        <code class="text-blue-600 bg-blue-50 px-3 py-1 rounded-md text-sm">GPA = Σ (grade points × credit hours) ÷ Σ credit hours</code>
+        <p class="text-gray-600 mt-4">
+          On the common 4.0 scale, an A is 4.0 points, A− is 3.7, B+ is 3.3, B is 3.0, and an F is 0.
+          Exact cutoffs vary by school, so check your registrar or syllabus if a grade sits near a boundary.
+        </p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Worked example</h2>
+      <p class="text-gray-600 mb-4">
+        An A (4.0) in a 3-credit course, a B+ (3.3) in a 4-credit course, and a B (3.0) in a 3-credit
+        course give (12 + 13.2 + 9) ÷ 10 = <strong>3.42 GPA</strong> for the term.
+      </p>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">What is the difference between weighted and unweighted GPA?</h3>
+      <p class="text-gray-600 mb-4">
+        Unweighted GPA uses the same 4.0 scale for every course, and that is what this calculator
+        computes. Weighted GPA gives extra points for harder courses — commonly +0.5 for Honors and
+        +1.0 for AP/IB classes, so an A in an AP course can count as 5.0. Weighting rules differ by
+        school, which is why colleges often recalculate GPA themselves.
+      </p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How do I calculate my cumulative GPA?</h3>
+      <p class="text-gray-600 mb-4">
+        Combine terms by credit hours, not by averaging term GPAs:
+        cumulative GPA = (prior GPA × prior credit hours + new grade points) ÷ total credit hours.
+        A term with more credits moves your cumulative GPA more.
+      </p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Does a course with more credits affect my GPA more?</h3>
+      <p class="text-gray-600 mb-4">
+        Yes. Because grade points are multiplied by credit hours, a 4-credit course moves your GPA more
+        than a 1-credit course with the same grade. That is also why improving a high-credit course
+        usually helps your GPA most.
+      </p>
+      <p class="text-gray-600 mt-8">
+        Working out one course first? Use the <a href="/tools/final-grade-calculator" class="text-blue-600 hover:underline">Final Grade Calculator</a>
+        to see what you need on the final, or the <a href="/tools/attendance-calculator" class="text-blue-600 hover:underline">Attendance Calculator</a>
+        to check how many classes you can still miss.
+      </p>
+    </div>
   </div>
 </Layout>
