@@ -6,8 +6,8 @@ import StudyTimer from '../../components/tools/StudyTimer.jsx';
 ---
 
 <Layout 
-  title="Study Timer" 
-  description="Boost your focus with StudyNova's Pomodoro-style study timer."
+  title="Study Timer — Free Pomodoro Timer Online | StudyNova" 
+  description="Free online study timer using the Pomodoro technique: 25-minute focus sessions with 5-minute breaks. No sign-up, runs in your browser."
 >
   <div class="max-w-4xl mx-auto py-12">
     <div class="text-center mb-12">
@@ -16,5 +16,18 @@ import StudyTimer from '../../components/tools/StudyTimer.jsx';
     </div>
     
     <StudyTimer client:only="react" />
+  
+    <div class="mt-16 prose prose-blue max-w-none text-left">
+      <h2 class="text-2xl font-bold text-navy mb-4">How does the Pomodoro study timer work?</h2><p class="text-gray-600 mb-4"><strong>Quick answer:</strong> study with full focus for <strong>25 minutes</strong>, take a <strong>5-minute break</strong>, and repeat. After four rounds (about 2 hours including breaks), take a longer 15–30 minute break.</p>
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How long should a study session be?</h3>
+      <p class="text-gray-600 mb-4">A standard Pomodoro is 25 minutes of focused study followed by a 5-minute break. Many students work up to 50-minute sessions with 10-minute breaks once 25 minutes feels easy.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How many Pomodoros should I do per day?</h3>
+      <p class="text-gray-600 mb-4">Start with 4–8 focused rounds (roughly 2–4 hours of deep work) and increase gradually. Consistency beats marathon sessions.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">What should I do during the break?</h3>
+      <p class="text-gray-600 mb-4">Stand up, stretch, drink water, and look away from the screen. Avoid feeds that are hard to leave when the timer restarts.</p>
+      <p class="text-gray-600 mt-8">Log those sessions with the <a href="/tools/study-tracker" class="text-blue-600 hover:underline">Study Tracker</a>, count down to exams with the <a href="/tools/exam-countdown" class="text-blue-600 hover:underline">Exam Countdown</a>, or browse <a href="/tools" class="text-blue-600 hover:underline">all free student tools</a>.</p>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long should a study session be?", "acceptedAnswer": {"@type": "Answer", "text": "A standard Pomodoro is 25 minutes of focused study followed by a 5-minute break. Many students work up to 50-minute sessions with 10-minute breaks once 25 minutes feels easy."}}, {"@type": "Question", "name": "How many Pomodoros should I do per day?", "acceptedAnswer": {"@type": "Answer", "text": "Start with 4\u20138 focused rounds (roughly 2\u20134 hours of deep work) and increase gradually. Consistency beats marathon sessions."}}, {"@type": "Question", "name": "What should I do during the break?", "acceptedAnswer": {"@type": "Answer", "text": "Stand up, stretch, drink water, and look away from the screen. Avoid feeds that are hard to leave when the timer restarts."}}]})} />
   </div>
 </Layout>

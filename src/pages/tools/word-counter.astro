@@ -6,8 +6,8 @@ import WordCounter from '../../components/tools/WordCounter.jsx';
 ---
 
 <Layout 
-  title="Free Essay Word Counter & Reading Time Estimator" 
-  description="Instantly count words, characters, sentences, and estimate presentation reading times with our free browser-based word counter."
+  title="Word Counter — Count Words & Reading Time | StudyNova" 
+  description="Free word counter for essays: count words, characters and sentences instantly and estimate reading and speaking time. Runs locally in your browser."
 >
   <div class="max-w-5xl mx-auto py-12 px-4 sm:px-6">
     <div class="text-center mb-12">
@@ -31,5 +31,18 @@ import WordCounter from '../../components/tools/WordCounter.jsx';
         </p>
       </div>
     </div>
+  
+    <div class="mt-16 prose prose-blue max-w-none text-left">
+      <h2 class="text-2xl font-bold text-navy mb-4">How long does 1,000 words take to read or speak?</h2><p class="text-gray-600 mb-4"><strong>Quick answer:</strong> at an average speaking rate of <strong>130 words per minute</strong>, 1,000 words takes about <strong>7–8 minutes</strong> to present. Silent reading at roughly 200–250 words per minute takes about 4–5 minutes.</p>
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How many words is a 5-minute speech?</h3>
+      <p class="text-gray-600 mb-4">At about 130 words per minute, a 5-minute speech is roughly 650 words. A 10-minute presentation is about 1,300 words.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Does the word counter upload my essay?</h3>
+      <p class="text-gray-600 mb-4">No. Counting happens locally in your browser, so your text is not uploaded to a server.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Do headings and references count toward word limits?</h3>
+      <p class="text-gray-600 mb-4">Rules vary by institution. Many exclude the bibliography but include in-text citations and headings — check your assignment brief.</p>
+      <p class="text-gray-600 mt-8">Check your grades with the <a href="/tools/gpa-calculator" class="text-blue-600 hover:underline">GPA Calculator</a> or browse <a href="/tools" class="text-blue-600 hover:underline">all free student tools</a>.</p>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many words is a 5-minute speech?", "acceptedAnswer": {"@type": "Answer", "text": "At about 130 words per minute, a 5-minute speech is roughly 650 words. A 10-minute presentation is about 1,300 words."}}, {"@type": "Question", "name": "Does the word counter upload my essay?", "acceptedAnswer": {"@type": "Answer", "text": "No. Counting happens locally in your browser, so your text is not uploaded to a server."}}, {"@type": "Question", "name": "Do headings and references count toward word limits?", "acceptedAnswer": {"@type": "Answer", "text": "Rules vary by institution. Many exclude the bibliography but include in-text citations and headings \u2014 check your assignment brief."}}]})} />
   </div>
 </Layout>

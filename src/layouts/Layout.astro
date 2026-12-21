@@ -54,6 +54,7 @@ const canonicalUrl = new URL(pathname, Astro.site);
 		<meta property="twitter:description" content={description} />
 		<meta property="twitter:image" content={new URL('/images/og-default.jpg', Astro.site)} />
 
+		<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"StudyNova","alternateName":"Study Nova","url":"https://getstudynova.online","description":"Free student calculators and study tools: GPA calculator, final grade calculator, attendance calculator, study timer and tracker."},{"@type":"Organization","name":"StudyNova","url":"https://getstudynova.online","logo":"https://getstudynova.online/favicon.svg","email":"hello@getstudynova.online"}]})} />
 		<title>{title}</title>
 	</head>
 	<body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col antialiased">
