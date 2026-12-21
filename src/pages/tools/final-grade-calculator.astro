@@ -1,31 +1,66 @@
 ---
 export const prerender = true;
-
 import Layout from '../../layouts/Layout.astro';
 import FinalGradeCalculator from '../../components/tools/FinalGradeCalculator.jsx';
 ---
 
-<Layout 
-  title="Final Grade Calculator" 
-  description="Calculate exactly what score you need on your final exam to pass your class or get an A with this free, interactive calculator."
+<Layout
+  title="Final Grade Calculator — What Grade Do I Need on the Final? | StudyNova"
+  description="What grade do you need on the final exam? Enter your current grade, target grade and final weight to calculate the exact score required — free, in your browser."
 >
   <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6">
     <div class="text-center mb-12">
       <h1 class="text-4xl md:text-5xl font-extrabold text-navy mb-4">Final Grade Calculator</h1>
       <p class="text-xl text-gray-600 max-w-2xl mx-auto">Find out exactly what score you need on your final exam to hit your target grade. No math required.</p>
     </div>
-    
+
     <FinalGradeCalculator client:only="react" />
 
     <div class="mt-16 prose prose-blue max-w-none">
-      <h2 class="text-2xl font-bold text-navy mb-4">How does the Final Grade Calculator work?</h2>
+      <h2 class="text-2xl font-bold text-navy mb-4">What grade do I need on the final exam?</h2>
       <p class="text-gray-600 mb-4">
-        Our final grade calculator uses a standard weighted average formula to determine exactly what percentage you need on your final test to reach your desired overall class grade.
+        It depends on three numbers: your current grade, the grade you want overall, and how much of
+        your course grade the final is worth. The calculator above does the arithmetic; the formula is:
       </p>
       <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
         <h3 class="font-bold text-gray-900 mb-2">The Formula:</h3>
         <code class="text-blue-600 bg-blue-50 px-3 py-1 rounded-md text-sm">Required Score = (Desired Grade - Current Grade × (1 - Final Weight)) / Final Weight</code>
+        <p class="text-gray-600 mt-4">
+          Use the final weight as a decimal: a final worth 30% of your grade is 0.30.
+        </p>
       </div>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Worked example</h2>
+      <p class="text-gray-600 mb-4">
+        Say your current grade is 82%, the final is worth 30% of the course, and you want 85% overall.
+        Required score = (85 − 82 × 0.70) ÷ 0.30 = (85 − 57.4) ÷ 0.30 = <strong>92%</strong>.
+        So you need 92% on the final to finish with 85%.
+      </p>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">What if the calculator says I need more than 100%?</h3>
+      <p class="text-gray-600 mb-4">
+        Then the target grade is not reachable from the final alone, even with a perfect score. Check
+        whether your course offers extra credit, dropped assignments, or a curve — and aim for the
+        highest grade that is still reachable.
+      </p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">What if it says I need 0% or less?</h3>
+      <p class="text-gray-600 mb-4">
+        Your target is already secured by the work you have done, even if you score zero on the final.
+        Still check your syllabus: some courses require sitting the final, or passing it, regardless of
+        your overall percentage.
+      </p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">What grade do I need on the final to get an A?</h3>
+      <p class="text-gray-600 mb-4">
+        Enter your current grade, set the desired grade to your school's A threshold (often 90% or 93%),
+        and enter the final's weight. The result is the minimum final-exam score that keeps an A
+        mathematically possible.
+      </p>
+      <p class="text-gray-600 mt-8">
+        Planning the rest of your term? Try the <a href="/tools/gpa-calculator" class="text-blue-600 hover:underline">GPA Calculator</a>,
+        the <a href="/tools/attendance-calculator" class="text-blue-600 hover:underline">Attendance Calculator</a>, and the
+        <a href="/tools/exam-countdown" class="text-blue-600 hover:underline">Exam Countdown</a>.
+      </p>
     </div>
   </div>
 </Layout>
