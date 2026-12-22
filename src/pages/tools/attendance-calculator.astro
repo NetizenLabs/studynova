@@ -2,9 +2,10 @@
 export const prerender = true;
 
 import Layout from '../../layouts/Layout.astro';
-const title = "Free Attendance Calculator for University Students";
+const title = "Attendance Calculator — How Many Classes Can I Miss? | StudyNova";
+const description = "Free attendance calculator: enter classes held and attended to see your percentage, how many classes you can miss, and how many you must attend to reach 75%.";
 ---
-<Layout title={title}>
+<Layout title={title} description={description}>
   <div class="max-w-4xl mx-auto py-12">
     <div class="text-center mb-12">
       <h1 class="text-4xl md:text-5xl font-extrabold text-navy mb-4">Attendance Calculator</h1>
@@ -264,5 +265,21 @@ const title = "Free Attendance Calculator for University Students";
             calculateAttendance();
         });
     </script>
+  
+    <div class="mt-16 prose prose-blue max-w-none text-left">
+      <h2 class="text-2xl font-bold text-navy mb-4">How many classes can I miss and stay above 75%?</h2>
+      <p class="text-gray-600 mb-4"><strong>Quick answer:</strong> attendance % = classes attended ÷ classes held × 100. If you attended <strong>48 of 60 classes (80%)</strong>, you can miss <strong>4 more classes</strong> and stay at or above 75% (48 ÷ 64 = 75%). If you attended only <strong>40 of 60 (66.7%)</strong>, you must attend the <strong>next 20 classes in a row</strong> to reach 75% (60 ÷ 80 = 75%).</p>
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How is attendance percentage calculated?</h3>
+      <p class="text-gray-600 mb-4">Divide classes attended by total classes held and multiply by 100. For example, 48 attended out of 60 held is 48 ÷ 60 × 100 = 80%.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How many classes can I miss if my attendance is 80%?</h3>
+      <p class="text-gray-600 mb-4">It depends on the totals. At 48 of 60 classes (80%), you can miss 4 more and land exactly on 75% (48 ÷ 64). Missing a fifth would drop you to 73.8%.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How many classes must I attend to reach 75% from 66.7%?</h3>
+      <p class="text-gray-600 mb-4">At 40 of 60 classes attended (66.7%), attending the next 20 classes in a row brings you to 60 of 80, which is exactly 75%.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Is 75% attendance required everywhere?</h3>
+      <p class="text-gray-600 mb-4">No. 75% is a common minimum in many universities, but your institution and course rules decide. Check your student handbook for the exact threshold and any medical or condonation rules.</p>
+      <p class="text-gray-600 mt-8">Planning grades too? Try the <a href="/tools/gpa-calculator" class="text-blue-600 hover:underline">GPA Calculator</a>, <a href="/tools/final-grade-calculator" class="text-blue-600 hover:underline">Final Grade Calculator</a>, or browse <a href="/tools" class="text-blue-600 hover:underline">all free student tools</a>.</p>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is attendance percentage calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Divide classes attended by total classes held and multiply by 100. For example, 48 attended out of 60 held is 48 \u00f7 60 \u00d7 100 = 80%."}}, {"@type": "Question", "name": "How many classes can I miss if my attendance is 80%?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the totals. At 48 of 60 classes (80%), you can miss 4 more and land exactly on 75% (48 \u00f7 64). Missing a fifth would drop you to 73.8%."}}, {"@type": "Question", "name": "How many classes must I attend to reach 75% from 66.7%?", "acceptedAnswer": {"@type": "Answer", "text": "At 40 of 60 classes attended (66.7%), attending the next 20 classes in a row brings you to 60 of 80, which is exactly 75%."}}, {"@type": "Question", "name": "Is 75% attendance required everywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. 75% is a common minimum in many universities, but your institution and course rules decide. Check your student handbook for the exact threshold and any medical or condonation rules."}}]})} />
   </div>
 </Layout>

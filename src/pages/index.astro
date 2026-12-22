@@ -4,21 +4,21 @@ export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="StudyNova - Build Your Ultimate Study System">
+<Layout title="StudyNova — Free GPA, Final Grade & Attendance Calculators" description="StudyNova (getstudynova.online) is a free student toolkit: GPA calculator, final grade calculator, attendance calculator, Pomodoro study timer, study tracker, exam countdown and word counter. No sign-up.">
   <!-- Hero Section -->
   <section class="relative bg-white overflow-hidden border-b border-gray-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-32 relative z-10">
       <div class="text-center max-w-4xl mx-auto">
         <h1 class="text-5xl md:text-7xl font-black text-[#0a2351] tracking-tight mb-8 leading-tight">
-          Stop Relying on Motivation.<br>
-          <span class="text-blue-600">Build a System.</span>
+          StudyNova: Free Calculators<br>
+          <span class="text-blue-600">for Students.</span>
         </h1>
         <p class="text-xl md:text-2xl text-gray-500 mb-12 leading-relaxed">
-          The all-in-one productivity hub for students who want a 4.0 GPA without sacrificing their entire weekend.
+          Calculate your GPA, work out the grade you need on your final, check how many classes you can miss, and time your study sessions — free, in your browser, no sign-up.
         </p>
         <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <a href="#get-planner" class="px-8 py-4 bg-[#0a2351] text-white font-bold rounded-full text-lg hover:bg-blue-900 transition-colors shadow-xl shadow-blue-900/20">
-            Get the Free Weekly Planner
+          <a href="/tools" class="px-8 py-4 bg-[#0a2351] text-white font-bold rounded-full text-lg hover:bg-blue-900 transition-colors shadow-xl shadow-blue-900/20">
+            Use the Free Student Tools
           </a>
           <a href="/blog" class="px-8 py-4 bg-white text-[#0a2351] border-2 border-[#0a2351]/10 font-bold rounded-full text-lg hover:border-[#0a2351] transition-colors">
             Read The Blog
@@ -30,6 +30,26 @@ import Layout from '../layouts/Layout.astro';
     <!-- Abstract Background Pattern -->
     <div class="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 rounded-full bg-blue-50 opacity-50 blur-3xl"></div>
     <div class="absolute bottom-0 left-0 -ml-32 -mb-32 w-96 h-96 rounded-full bg-[#0a2351]/5 opacity-50 blur-3xl"></div>
+  </section>
+
+  <!-- Free Tools -->
+  <section class="py-20 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-[#0a2351] tracking-tight">Free StudyNova Tools &amp; Calculators</h2>
+        <p class="text-lg text-gray-500 mt-4">Every tool runs in your browser. Pick one and get your answer in seconds.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="/tools/gpa-calculator" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all"><h3 class="text-xl font-bold text-[#0a2351] mb-2">GPA Calculator</h3><p class="text-gray-500">Semester GPA from letter grades and credit hours, with the formula and a worked example.</p></a>
+        <a href="/tools/final-grade-calculator" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all"><h3 class="text-xl font-bold text-[#0a2351] mb-2">Final Grade Calculator</h3><p class="text-gray-500">What grade do you need on the final exam to pass or get an A?</p></a>
+        <a href="/tools/attendance-calculator" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all"><h3 class="text-xl font-bold text-[#0a2351] mb-2">Attendance Calculator</h3><p class="text-gray-500">How many classes can you miss and still stay above 75% attendance?</p></a>
+        <a href="/tools/study-timer" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all"><h3 class="text-xl font-bold text-[#0a2351] mb-2">Study Timer</h3><p class="text-gray-500">Pomodoro timer: 25 minutes of focus, 5 minutes of break.</p></a>
+        <a href="/tools/study-tracker" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all"><h3 class="text-xl font-bold text-[#0a2351] mb-2">Study Tracker</h3><p class="text-gray-500">Log your study hours and watch your consistency compound.</p></a>
+        <a href="/tools/exam-countdown" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all"><h3 class="text-xl font-bold text-[#0a2351] mb-2">Exam Countdown</h3><p class="text-gray-500">See exactly how many days you have left to prepare.</p></a>
+        <a href="/tools/word-counter" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all"><h3 class="text-xl font-bold text-[#0a2351] mb-2">Word Counter</h3><p class="text-gray-500">Count words and estimate reading and speaking time for essays.</p></a>
+        <a href="/tools" class="bg-[#0a2351] p-8 rounded-3xl hover:shadow-lg transition-all"><h3 class="text-xl font-bold text-white mb-2">All Student Tools &rarr;</h3><p class="text-blue-200">Browse every free StudyNova calculator and timer in one place.</p></a>
+      </div>
+    </div>
   </section>
 
   <!-- 3 System Cards -->

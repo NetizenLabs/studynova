@@ -6,8 +6,8 @@ import ExamCountdown from '../../components/tools/ExamCountdown.jsx';
 ---
 
 <Layout 
-  title="Exam Countdown" 
-  description="Stay motivated and track the time left until your upcoming exams."
+  title="Exam Countdown — How Many Days Until My Exam? | StudyNova" 
+  description="Free exam countdown: add your exam dates and see exactly how many days you have left to prepare, so you can plan revision backwards."
 >
   <div class="max-w-4xl mx-auto py-12">
     <div class="text-center mb-12">
@@ -16,5 +16,18 @@ import ExamCountdown from '../../components/tools/ExamCountdown.jsx';
     </div>
     
     <ExamCountdown client:only="react" />
+  
+    <div class="mt-16 prose prose-blue max-w-none text-left">
+      <h2 class="text-2xl font-bold text-navy mb-4">How do I plan revision with an exam countdown?</h2><p class="text-gray-600 mb-4"><strong>Quick answer:</strong> count the days left, subtract a buffer day, then divide your topics by the remaining days. With <strong>14 days left and 12 topics</strong>, that is roughly <strong>one topic per day</strong> with two spare days for practice papers.</p>
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How many days before an exam should I start revising?</h3>
+      <p class="text-gray-600 mb-4">Two to four weeks of spaced revision works well for most subjects; start earlier for cumulative finals. Daily short sessions beat last-minute cramming.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">What should I do in the final 7 days?</h3>
+      <p class="text-gray-600 mb-4">Shift from learning new material to practice questions, past papers, and reviewing mistakes. Protect sleep the night before.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How do I split topics across the days left?</h3>
+      <p class="text-gray-600 mb-4">List topics, rank them by marks and weakness, and assign the hardest ones earliest so you can revisit them before the exam.</p>
+      <p class="text-gray-600 mt-8">Focus each revision block with the <a href="/tools/study-timer" class="text-blue-600 hover:underline">Study Timer</a>, log progress in the <a href="/tools/study-tracker" class="text-blue-600 hover:underline">Study Tracker</a>, or browse <a href="/tools" class="text-blue-600 hover:underline">all free student tools</a>.</p>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many days before an exam should I start revising?", "acceptedAnswer": {"@type": "Answer", "text": "Two to four weeks of spaced revision works well for most subjects; start earlier for cumulative finals. Daily short sessions beat last-minute cramming."}}, {"@type": "Question", "name": "What should I do in the final 7 days?", "acceptedAnswer": {"@type": "Answer", "text": "Shift from learning new material to practice questions, past papers, and reviewing mistakes. Protect sleep the night before."}}, {"@type": "Question", "name": "How do I split topics across the days left?", "acceptedAnswer": {"@type": "Answer", "text": "List topics, rank them by marks and weakness, and assign the hardest ones earliest so you can revisit them before the exam."}}]})} />
   </div>
 </Layout>

@@ -6,8 +6,8 @@ import StudyTracker from '../../components/tools/StudyTracker.jsx';
 ---
 
 <Layout 
-  title="Study Hours Tracker" 
-  description="Log your study sessions and track your progress over time."
+  title="Study Tracker — Free Online Study Hours Tracker | StudyNova" 
+  description="Free online study tracker: log study sessions and hours, see your daily and weekly totals, and build a consistent study habit. No sign-up."
 >
   <div class="max-w-4xl mx-auto py-12">
     <div class="text-center mb-12">
@@ -16,5 +16,18 @@ import StudyTracker from '../../components/tools/StudyTracker.jsx';
     </div>
     
     <StudyTracker client:only="react" />
+  
+    <div class="mt-16 prose prose-blue max-w-none text-left">
+      <h2 class="text-2xl font-bold text-navy mb-4">How do I track my study hours online?</h2><p class="text-gray-600 mb-4"><strong>Quick answer:</strong> log each study session here as you finish it, then check your totals. Even <strong>2 focused hours a day adds up to 14 hours a week</strong> — tracking makes that consistency visible.</p>
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How many hours should I study per day?</h3>
+      <p class="text-gray-600 mb-4">It varies by course load, but 2–4 focused hours daily outside class is a sustainable target for most full-time students. Short daily sessions beat one weekly cram.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Does tracking study time actually help?</h3>
+      <p class="text-gray-600 mb-4">Logging sessions makes effort visible, which helps you spot gaps, protect streaks, and plan revision before exams instead of guessing.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Is my study data private?</h3>
+      <p class="text-gray-600 mb-4">Your entries are stored in your own browser on this device, so use the same browser to keep your history.</p>
+      <p class="text-gray-600 mt-8">Time sessions with the <a href="/tools/study-timer" class="text-blue-600 hover:underline">Study Timer</a>, plan backwards from your exams with the <a href="/tools/exam-countdown" class="text-blue-600 hover:underline">Exam Countdown</a>, or browse <a href="/tools" class="text-blue-600 hover:underline">all free student tools</a>.</p>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many hours should I study per day?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by course load, but 2\u20134 focused hours daily outside class is a sustainable target for most full-time students. Short daily sessions beat one weekly cram."}}, {"@type": "Question", "name": "Does tracking study time actually help?", "acceptedAnswer": {"@type": "Answer", "text": "Logging sessions makes effort visible, which helps you spot gaps, protect streaks, and plan revision before exams instead of guessing."}}, {"@type": "Question", "name": "Is my study data private?", "acceptedAnswer": {"@type": "Answer", "text": "Your entries are stored in your own browser on this device, so use the same browser to keep your history."}}]})} />
   </div>
 </Layout>
