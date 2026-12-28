@@ -269,6 +269,27 @@ const description = "Free attendance calculator: enter classes held and attended
     <div class="mt-16 prose prose-blue max-w-none text-left">
       <h2 class="text-2xl font-bold text-navy mb-4">How many classes can I miss and stay above 75%?</h2>
       <p class="text-gray-600 mb-4"><strong>Quick answer:</strong> attendance % = classes attended ÷ classes held × 100. If you attended <strong>48 of 60 classes (80%)</strong>, you can miss <strong>4 more classes</strong> and stay at or above 75% (48 ÷ 64 = 75%). If you attended only <strong>40 of 60 (66.7%)</strong>, you must attend the <strong>next 20 classes in a row</strong> to reach 75% (60 ÷ 80 = 75%).</p>
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">How many classes can I miss with 75%, 80% or 90% attendance?</h2>
+      <p class="text-gray-600 mb-4">That depends on how many classes there are in total. The table below shows, for common term sizes, the fewest classes you must attend and the most you can miss while still finishing at or above each requirement. Attend at least = total × requirement, rounded up.</p>
+      <div class="overflow-x-auto mb-4">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b">
+              <th class="py-2 pr-4">Total classes</th>
+              <th class="py-2 pr-4">75%: attend / can miss</th>
+              <th class="py-2 pr-4">80%: attend / can miss</th>
+              <th class="py-2">90%: attend / can miss</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-600">
+            <tr class="border-b"><td class="py-2 pr-4">40</td><td class="py-2 pr-4">30 / 10</td><td class="py-2 pr-4">32 / 8</td><td class="py-2">36 / 4</td></tr>
+            <tr class="border-b"><td class="py-2 pr-4">60</td><td class="py-2 pr-4">45 / 15</td><td class="py-2 pr-4">48 / 12</td><td class="py-2">54 / 6</td></tr>
+            <tr class="border-b"><td class="py-2 pr-4">80</td><td class="py-2 pr-4">60 / 20</td><td class="py-2 pr-4">64 / 16</td><td class="py-2">72 / 8</td></tr>
+            <tr><td class="py-2 pr-4">100</td><td class="py-2 pr-4">75 / 25</td><td class="py-2 pr-4">80 / 20</td><td class="py-2">90 / 10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-600 mb-4">Already partway through the term? Use the calculator above with your classes held and attended so far. For example, if you have attended 54 of 60 classes (90%) and your school requires 90%, you cannot miss the next class and stay at 90% (54 ÷ 61 = 88.5%) — but against a 75% requirement you could miss 12 more (54 ÷ 72 = 75%).</p>
       <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">How is attendance percentage calculated?</h3>
       <p class="text-gray-600 mb-4">Divide classes attended by total classes held and multiply by 100. For example, 48 attended out of 60 held is 48 ÷ 60 × 100 = 80%.</p>
@@ -276,10 +297,14 @@ const description = "Free attendance calculator: enter classes held and attended
       <p class="text-gray-600 mb-4">It depends on the totals. At 48 of 60 classes (80%), you can miss 4 more and land exactly on 75% (48 ÷ 64). Missing a fifth would drop you to 73.8%.</p>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">How many classes must I attend to reach 75% from 66.7%?</h3>
       <p class="text-gray-600 mb-4">At 40 of 60 classes attended (66.7%), attending the next 20 classes in a row brings you to 60 of 80, which is exactly 75%.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How many days can I miss school with 90% attendance?</h3>
+      <p class="text-gray-600 mb-4">In a 180-day school year, 90% attendance means attending at least 162 days, so you can miss at most 18 days. In a 100-day term it is 90 days attended and at most 10 missed. Divide your total school days by 10 to get the most days you can miss and still finish at 90%.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How many classes can I miss with 80% attendance?</h3>
+      <p class="text-gray-600 mb-4">If 80% is the requirement, you can miss one class in every five: at most 8 of 40 classes, 12 of 60, or 20 of 100. If you are currently at 80% (for example 48 of 60) and the requirement is 75%, you can miss 4 more classes before you reach exactly 75%.</p>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">Is 75% attendance required everywhere?</h3>
       <p class="text-gray-600 mb-4">No. 75% is a common minimum in many universities, but your institution and course rules decide. Check your student handbook for the exact threshold and any medical or condonation rules.</p>
       <p class="text-gray-600 mt-8">Planning grades too? Try the <a href="/tools/gpa-calculator" class="text-blue-600 hover:underline">GPA Calculator</a>, <a href="/tools/final-grade-calculator" class="text-blue-600 hover:underline">Final Grade Calculator</a>, or browse <a href="/tools" class="text-blue-600 hover:underline">all free student tools</a>.</p>
     </div>
-    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is attendance percentage calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Divide classes attended by total classes held and multiply by 100. For example, 48 attended out of 60 held is 48 \u00f7 60 \u00d7 100 = 80%."}}, {"@type": "Question", "name": "How many classes can I miss if my attendance is 80%?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the totals. At 48 of 60 classes (80%), you can miss 4 more and land exactly on 75% (48 \u00f7 64). Missing a fifth would drop you to 73.8%."}}, {"@type": "Question", "name": "How many classes must I attend to reach 75% from 66.7%?", "acceptedAnswer": {"@type": "Answer", "text": "At 40 of 60 classes attended (66.7%), attending the next 20 classes in a row brings you to 60 of 80, which is exactly 75%."}}, {"@type": "Question", "name": "Is 75% attendance required everywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. 75% is a common minimum in many universities, but your institution and course rules decide. Check your student handbook for the exact threshold and any medical or condonation rules."}}]})} />
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is attendance percentage calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Divide classes attended by total classes held and multiply by 100. For example, 48 attended out of 60 held is 48 \u00f7 60 \u00d7 100 = 80%."}}, {"@type": "Question", "name": "How many classes can I miss if my attendance is 80%?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the totals. At 48 of 60 classes (80%), you can miss 4 more and land exactly on 75% (48 \u00f7 64). Missing a fifth would drop you to 73.8%."}}, {"@type": "Question", "name": "How many classes must I attend to reach 75% from 66.7%?", "acceptedAnswer": {"@type": "Answer", "text": "At 40 of 60 classes attended (66.7%), attending the next 20 classes in a row brings you to 60 of 80, which is exactly 75%."}}, {"@type": "Question", "name": "How many days can I miss school with 90% attendance?", "acceptedAnswer": {"@type": "Answer", "text": "In a 180-day school year, 90% attendance means attending at least 162 days, so you can miss at most 18 days. In a 100-day term it is 90 days attended and at most 10 missed. Divide your total school days by 10 to get the most days you can miss and still finish at 90%."}}, {"@type": "Question", "name": "How many classes can I miss with 80% attendance?", "acceptedAnswer": {"@type": "Answer", "text": "If 80% is the requirement, you can miss one class in every five: at most 8 of 40 classes, 12 of 60, or 20 of 100. If you are currently at 80% (for example 48 of 60) and the requirement is 75%, you can miss 4 more classes before you reach exactly 75%."}}, {"@type": "Question", "name": "Is 75% attendance required everywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. 75% is a common minimum in many universities, but your institution and course rules decide. Check your student handbook for the exact threshold and any medical or condonation rules."}}]})} />
   </div>
 </Layout>
