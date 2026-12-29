@@ -5,13 +5,13 @@ import GpaCalculator from '../../components/tools/GpaCalculator.jsx';
 ---
 
 <Layout
-  title="GPA Calculator — How to Calculate Your GPA | StudyNova"
-  description="Calculate your semester GPA from letter grades and credit hours. Free unweighted GPA calculator with the formula, grade points and a worked example."
+  title="GPA Calculator — High School & Middle School, Weighted & Unweighted | StudyNova"
+  description="GPA calculator for high school and middle school: weighted and unweighted GPA on the 4.0 scale, with credits, Honors/AP weighting, grade-point table and worked examples."
 >
   <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6">
     <div class="text-center mb-12">
       <h1 class="text-4xl md:text-5xl font-extrabold text-navy mb-4">GPA Calculator</h1>
-      <p class="text-xl text-gray-600">Track your academic progress and aim higher.</p>
+      <p class="text-xl text-gray-600">High school or middle school: weighted and unweighted GPA on the 4.0 scale, from your letter grades and credits.</p>
     </div>
 
     <GpaCalculator client:only="react" />
@@ -19,18 +19,105 @@ import GpaCalculator from '../../components/tools/GpaCalculator.jsx';
     <div class="mt-16 prose prose-blue max-w-none">
       <h2 class="text-2xl font-bold text-navy mb-4">How do I calculate my GPA?</h2>
       <p class="text-gray-600 mb-4">
-        Multiply each course's grade points by its credit hours, add those up, then divide by your total
-        credit hours:
+        Multiply each course&apos;s grade points by its credits, add those up, then divide by your total
+        credits:
       </p>
       <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
-        <code class="text-blue-600 bg-blue-50 px-3 py-1 rounded-md text-sm">GPA = Σ (grade points × credit hours) ÷ Σ credit hours</code>
+        <code class="text-blue-600 bg-blue-50 px-3 py-1 rounded-md text-sm">GPA = Σ (grade points × credits) ÷ Σ credits</code>
         <p class="text-gray-600 mt-4">
           On the common 4.0 scale, an A is 4.0 points, A− is 3.7, B+ is 3.3, B is 3.0, and an F is 0.
           Exact cutoffs vary by school, so check your registrar or syllabus if a grade sits near a boundary.
+          The U.S. National Center for Education Statistics defines GPA the same way for its transcript
+          studies — A = 4, B = 3, C = 2, D = 1, F = 0, weighted by credits, with pass/fail courses left
+          out (<a href="https://nces.ed.gov/nationsreportcard/glossary.aspx" class="text-blue-600 hover:underline" rel="noopener">NCES glossary</a>).
         </p>
       </div>
 
-      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Worked example</h2>
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">GPA calculator for high school</h2>
+      <p class="text-gray-600 mb-4">
+        If you searched for a <strong>gpa calculator high school</strong> students can use for both
+        numbers on a transcript, this is it: enter each class with its letter grade, its credits
+        (a full-year class is often 1 credit and a semester class 0.5 — use whatever your school
+        prints), and its level. You get the unweighted GPA on the 4.0 scale and, when any class is
+        Honors or AP/IB, the weighted GPA using the common rule of +0.5 for Honors and +1.0 for
+        AP/IB, with no bonus on an F and a 5.0 cap. Weighting rules differ by school, so if your
+        handbook uses different bonuses, your transcript number will differ from the weighted result here.
+      </p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">High school worked example</h3>
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead><tr><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Class</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Grade</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Level</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Credits</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Unweighted points × credits</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Weighted points × credits</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">English</td><td class="border border-gray-200 px-3 py-2 text-gray-600">A (4.0)</td><td class="border border-gray-200 px-3 py-2 text-gray-600">Regular</td><td class="border border-gray-200 px-3 py-2 text-gray-600">1</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.0</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">Biology</td><td class="border border-gray-200 px-3 py-2 text-gray-600">B (3.0)</td><td class="border border-gray-200 px-3 py-2 text-gray-600">AP</td><td class="border border-gray-200 px-3 py-2 text-gray-600">1</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.0</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">Chemistry</td><td class="border border-gray-200 px-3 py-2 text-gray-600">A− (3.7)</td><td class="border border-gray-200 px-3 py-2 text-gray-600">Honors</td><td class="border border-gray-200 px-3 py-2 text-gray-600">1</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.7</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.2</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">Spanish</td><td class="border border-gray-200 px-3 py-2 text-gray-600">B+ (3.3)</td><td class="border border-gray-200 px-3 py-2 text-gray-600">Regular</td><td class="border border-gray-200 px-3 py-2 text-gray-600">1</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.3</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.3</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">Art</td><td class="border border-gray-200 px-3 py-2 text-gray-600">A (4.0)</td><td class="border border-gray-200 px-3 py-2 text-gray-600">Regular</td><td class="border border-gray-200 px-3 py-2 text-gray-600">0.5</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.0</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600"><strong>Total</strong></td><td class="border border-gray-200 px-3 py-2 text-gray-600"></td><td class="border border-gray-200 px-3 py-2 text-gray-600"></td><td class="border border-gray-200 px-3 py-2 text-gray-600"><strong>4.5</strong></td><td class="border border-gray-200 px-3 py-2 text-gray-600"><strong>16.0</strong></td><td class="border border-gray-200 px-3 py-2 text-gray-600"><strong>17.5</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-600 mb-4">
+        Unweighted GPA = 16.0 ÷ 4.5 = <strong>3.56</strong>. Weighted GPA = 17.5 ÷ 4.5 = <strong>3.89</strong>.
+        The half-credit Art class moves the average half as much as a full-credit class — that is the
+        whole point of multiplying by credits.
+      </p>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">The 4.0 GPA scale</h2>
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead><tr><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Letter grade</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Unweighted points</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Honors (+0.5)</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">AP / IB (+1.0)</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">A+ / A</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.0</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.5</td><td class="border border-gray-200 px-3 py-2 text-gray-600">5.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">A−</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.7</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.2</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.7</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">B+</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.3</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.8</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.3</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">B</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.0</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.5</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">B−</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.7</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.2</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.7</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">C+</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.3</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.8</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.3</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">C</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.0</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.5</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">C−</td><td class="border border-gray-200 px-3 py-2 text-gray-600">1.7</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.2</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.7</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">D+</td><td class="border border-gray-200 px-3 py-2 text-gray-600">1.3</td><td class="border border-gray-200 px-3 py-2 text-gray-600">1.8</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.3</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">D</td><td class="border border-gray-200 px-3 py-2 text-gray-600">1.0</td><td class="border border-gray-200 px-3 py-2 text-gray-600">1.5</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">F</td><td class="border border-gray-200 px-3 py-2 text-gray-600">0.0</td><td class="border border-gray-200 px-3 py-2 text-gray-600">0.0</td><td class="border border-gray-200 px-3 py-2 text-gray-600">0.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-600 mb-4">
+        This is the scale the calculator above uses. Some schools count an A+ as 4.3, drop plus/minus
+        grades, or use different Honors/AP bonuses — your school&apos;s handbook or transcript legend
+        outranks any general chart.
+      </p>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">GPA calculator for middle schoolers</h2>
+      <p class="text-gray-600 mb-4">
+        Middle school report cards usually list no credits, so every class counts the same and the GPA
+        is a plain average of grade points. In the calculator above, add one row per class, pick each
+        letter grade, and leave credits at 1 and level at Regular — the unweighted result is your
+        middle school GPA. Use final or semester grades, not progress-report grades.
+      </p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Middle school worked example</h3>
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead><tr><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Class</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Grade</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Grade points</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">Math</td><td class="border border-gray-200 px-3 py-2 text-gray-600">A</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">English</td><td class="border border-gray-200 px-3 py-2 text-gray-600">B+</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.3</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">Science</td><td class="border border-gray-200 px-3 py-2 text-gray-600">A</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">Social Studies</td><td class="border border-gray-200 px-3 py-2 text-gray-600">B</td><td class="border border-gray-200 px-3 py-2 text-gray-600">3.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">Spanish</td><td class="border border-gray-200 px-3 py-2 text-gray-600">C+</td><td class="border border-gray-200 px-3 py-2 text-gray-600">2.3</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">Art</td><td class="border border-gray-200 px-3 py-2 text-gray-600">A</td><td class="border border-gray-200 px-3 py-2 text-gray-600">4.0</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600"><strong>Total ÷ 6 classes</strong></td><td class="border border-gray-200 px-3 py-2 text-gray-600"></td><td class="border border-gray-200 px-3 py-2 text-gray-600"><strong>20.6 ÷ 6 = 3.43 GPA</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-600 mb-4">
+        If your school adds points for advanced classes, set those rows to Honors (+0.5) and read the
+        weighted result instead — but only if your handbook actually says so. And whether a middle
+        school grade counts toward high school GPA depends on your district, especially for high-school-credit
+        courses taken early; ask your school counselor rather than assuming.
+      </p>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Worked example with credit hours</h2>
       <p class="text-gray-600 mb-4">
         An A (4.0) in a 3-credit course, a B+ (3.3) in a 4-credit course, and a B (3.0) in a 3-credit
         course give (12 + 13.2 + 9) ÷ 10 = <strong>3.42 GPA</strong> for the term.
@@ -39,28 +126,37 @@ import GpaCalculator from '../../components/tools/GpaCalculator.jsx';
       <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">What is the difference between weighted and unweighted GPA?</h3>
       <p class="text-gray-600 mb-4">
-        Unweighted GPA uses the same 4.0 scale for every course, and that is what this calculator
-        computes. Weighted GPA gives extra points for harder courses — commonly +0.5 for Honors and
-        +1.0 for AP/IB classes, so an A in an AP course can count as 5.0. Weighting rules differ by
-        school, which is why colleges often recalculate GPA themselves.
+        Unweighted GPA uses the same 4.0 scale for every course. Weighted GPA gives extra points for
+        harder courses — commonly +0.5 for Honors and +1.0 for AP/IB classes, so an A in an AP course
+        can count as 5.0. This calculator shows both. Weighting rules differ by school, which is why
+        colleges often recalculate GPA themselves.
       </p>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">How do I calculate my cumulative GPA?</h3>
       <p class="text-gray-600 mb-4">
-        Combine terms by credit hours, not by averaging term GPAs:
-        cumulative GPA = (prior GPA × prior credit hours + new grade points) ÷ total credit hours.
+        Combine terms by credits, not by averaging term GPAs:
+        cumulative GPA = (prior GPA × prior credits + new grade points) ÷ total credits.
         A term with more credits moves your cumulative GPA more.
       </p>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">Does a course with more credits affect my GPA more?</h3>
       <p class="text-gray-600 mb-4">
-        Yes. Because grade points are multiplied by credit hours, a 4-credit course moves your GPA more
+        Yes. Because grade points are multiplied by credits, a 4-credit course moves your GPA more
         than a 1-credit course with the same grade. That is also why improving a high-credit course
-        usually helps your GPA most.
+        usually helps your GPA most. In middle school, where classes usually carry no credits, every
+        class moves the GPA equally.
+      </p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Do pass/fail classes count in GPA?</h3>
+      <p class="text-gray-600 mb-4">
+        Leave pass/fail and audited courses out of the calculator: they carry no grade points, and
+        the NCES transcript-study definition linked above excludes them too. Your school&apos;s rule is
+        the one that counts for your transcript.
       </p>
       <p class="text-gray-600 mt-8">
         Working out one course first? Use the <a href="/tools/final-grade-calculator" class="text-blue-600 hover:underline">Final Grade Calculator</a>
-        to see what you need on the final, or the <a href="/tools/attendance-calculator" class="text-blue-600 hover:underline">Attendance Calculator</a>
+        to see what you need on the final — it also has a semester grade calculator for quarters plus
+        exam — or the <a href="/tools/attendance-calculator" class="text-blue-600 hover:underline">Attendance Calculator</a>
         to check how many classes you can still miss.
        Setting a target first? Read <a href="/blog/gpa-target-calculator" class="text-blue-600 hover:underline">what GPA you need and how to calculate your target GPA</a>, or the <a href="/blog/gpa-hacking" class="text-blue-600 hover:underline">math behind a 4.0</a>.</p>
     </div>
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my high school GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Turn each letter grade into points on the 4.0 scale (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0), multiply by the class credits, add the quality points and divide by total credits. For weighted GPA, add the common Honors +0.5 or AP/IB +1.0 bonus first; schools set their own bonuses."}}, {"@type": "Question", "name": "How do I calculate a middle school GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Middle school classes usually carry no credits, so turn each grade into points (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0), add the points and divide by the number of classes. For example A, B+, A, B, C+, A is 20.6 points over 6 classes = 3.43 GPA."}}, {"@type": "Question", "name": "What is the difference between weighted and unweighted GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Unweighted GPA uses the same 4.0 scale for every course. Weighted GPA adds extra points for harder courses, commonly +0.5 for Honors and +1.0 for AP/IB, so an A in an AP course can count as 5.0."}}]})} />
 </Layout>

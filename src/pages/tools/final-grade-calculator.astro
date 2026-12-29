@@ -2,22 +2,23 @@
 export const prerender = true;
 import Layout from '../../layouts/Layout.astro';
 import FinalGradeCalculator from '../../components/tools/FinalGradeCalculator.jsx';
+import SemesterGradeCalculator from '../../components/tools/SemesterGradeCalculator.jsx';
 ---
 
 <Layout
-  title="Final Grade Calculator — What Grade Do I Need on the Final? | StudyNova"
-  description="What grade do you need on the final exam? Enter your current grade, target grade and final weight to calculate the exact score required — free, in your browser."
+  title="Final Grade Calculator — What Grade Do I Need on My Final? | StudyNova"
+  description="What grade do I need on my final? Enter your current grade, target grade and final weight for the exact score required — plus a semester grade calculator for quarters + final exam."
 >
   <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6">
     <div class="text-center mb-12">
       <h1 class="text-4xl md:text-5xl font-extrabold text-navy mb-4">Final Grade Calculator</h1>
-      <p class="text-xl text-gray-600 max-w-2xl mx-auto">Find out exactly what score you need on your final exam to hit your target grade. No math required.</p>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">What grade do I need on my final? Find the exact score you need on your final exam to hit your target grade — and work out your semester grade from your quarters below.</p>
     </div>
 
     <FinalGradeCalculator client:only="react" />
 
     <div class="mt-16 prose prose-blue max-w-none">
-      <h2 class="text-2xl font-bold text-navy mb-4">What grade do I need on the final exam?</h2>
+      <h2 class="text-2xl font-bold text-navy mb-4">What grade do I need on my final?</h2>
       <p class="text-gray-600 mb-4">
         It depends on three numbers: your current grade, the grade you want overall, and how much of
         your course grade the final is worth. The calculator above does the arithmetic; the formula is:
@@ -37,6 +38,79 @@ import FinalGradeCalculator from '../../components/tools/FinalGradeCalculator.js
         So you need 92% on the final to finish with 85%.
       </p>
 
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">What you need on the final, by your current grade</h2>
+      <p class="text-gray-600 mb-4">
+        Score needed on the final to finish with <strong>90%</strong> overall. Anything over 100% means
+        that target is out of reach from the final alone.
+      </p>
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead><tr><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Current grade</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Final worth 20%</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Final worth 30%</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Final worth 40%</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">75%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">150% — out of reach</td><td class="border border-gray-200 px-3 py-2 text-gray-600">125% — out of reach</td><td class="border border-gray-200 px-3 py-2 text-gray-600">112.5% — out of reach</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">80%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">130% — out of reach</td><td class="border border-gray-200 px-3 py-2 text-gray-600">113.3% — out of reach</td><td class="border border-gray-200 px-3 py-2 text-gray-600">105% — out of reach</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">85%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">110% — out of reach</td><td class="border border-gray-200 px-3 py-2 text-gray-600">101.7% — out of reach</td><td class="border border-gray-200 px-3 py-2 text-gray-600">97.5%</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">88%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">98%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">94.7%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">93%</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">92%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">82%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">85.3%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">87%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-600 mb-4">
+        Score needed on the final to finish with <strong>80%</strong> overall:
+      </p>
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead><tr><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Current grade</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Final worth 20%</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Final worth 30%</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Final worth 40%</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">70%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">120% — out of reach</td><td class="border border-gray-200 px-3 py-2 text-gray-600">103.3% — out of reach</td><td class="border border-gray-200 px-3 py-2 text-gray-600">95%</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">75%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">100%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">91.7%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">87.5%</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">80%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">80%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">80%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">80%</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">85%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">60%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">68.3%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">72.5%</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">88%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">48%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">61.3%</td><td class="border border-gray-200 px-3 py-2 text-gray-600">68%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-600 mb-4">
+        Notice the pattern: the more the final counts, the more it can raise — or sink — your grade.
+        With a current grade above your target, a heavier final means you need a higher score to hold on.
+      </p>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Semester grade calculator</h2>
+      <p class="text-gray-600 mb-4">
+        A semester grade is one class&apos;s percentage for the whole term: each quarter grade multiplied
+        by its weight, plus the final exam multiplied by its weight. Common splits are 40/40/20 and
+        37.5/37.5/25 (two quarters and an exam), 45/45/10, or simply two quarters at 50/50 with no exam.
+        These presets are arithmetic patterns, not any school&apos;s official policy — use the weights in
+        your syllabus or student handbook, and edit them if yours differ.
+      </p>
+    </div>
+
+    <SemesterGradeCalculator client:only="react" />
+
+    <div class="mt-10 prose prose-blue max-w-none">
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Semester grade worked example</h3>
+      <p class="text-gray-600 mb-4">
+        Quarter 1 is 86%, Quarter 2 is 92% and the final exam is 80%, weighted 40/40/20.
+        Semester grade = 86 × 0.40 + 92 × 0.40 + 80 × 0.20 = 34.4 + 36.8 + 16 = <strong>87.2%</strong>.
+        The same three grades under other splits:
+      </p>
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead><tr><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Split (Q1 / Q2 / exam)</th><th class="border border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-900">Semester grade for 86% / 92% / 80%</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">40 / 40 / 20</td><td class="border border-gray-200 px-3 py-2 text-gray-600">87.2%</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">37.5 / 37.5 / 25</td><td class="border border-gray-200 px-3 py-2 text-gray-600">86.8%</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">45 / 45 / 10</td><td class="border border-gray-200 px-3 py-2 text-gray-600">88.1%</td></tr>
+            <tr><td class="border border-gray-200 px-3 py-2 text-gray-600">50 / 50 / no exam</td><td class="border border-gray-200 px-3 py-2 text-gray-600">89.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-600 mb-4">
+        A semester grade is not a semester GPA: the semester grade is your percentage in one class,
+        while a GPA averages all your classes on the 4.0 scale. Work out each class here first, then
+        combine them in the <a href="/tools/gpa-calculator" class="text-blue-600 hover:underline">GPA Calculator</a>.
+      </p>
+
       <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">What if the calculator says I need more than 100%?</h3>
       <p class="text-gray-600 mb-4">
@@ -52,9 +126,17 @@ import FinalGradeCalculator from '../../components/tools/FinalGradeCalculator.js
       </p>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">What grade do I need on the final to get an A?</h3>
       <p class="text-gray-600 mb-4">
-        Enter your current grade, set the desired grade to your school's A threshold (often 90% or 93%),
-        and enter the final's weight. The result is the minimum final-exam score that keeps an A
-        mathematically possible.
+        Enter your current grade, set the desired grade to your school&apos;s A threshold (often 90% or 93%),
+        and enter the final&apos;s weight. The result is the minimum final-exam score that keeps an A
+        mathematically possible. The 90% table above shows the same answer for common current grades.
+      </p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">How do I calculate my semester grade without the final exam yet?</h3>
+      <p class="text-gray-600 mb-4">
+        Leave the final exam blank in the semester grade calculator: it averages only the quarters
+        marked so far, rescaling their weights instead of counting the exam as zero. That is your
+        grade so far, not your final semester grade. To see what exam score you need for a target,
+        use the final grade calculator at the top of this page with your quarter average as the
+        current grade.
       </p>
       <p class="text-gray-600 mt-8">
         Planning the rest of your term? Try the <a href="/tools/gpa-calculator" class="text-blue-600 hover:underline">GPA Calculator</a>,
@@ -63,4 +145,5 @@ import FinalGradeCalculator from '../../components/tools/FinalGradeCalculator.js
        Revising for that final? Follow the <a href="/blog/7-day-exam-revision-plan" class="text-blue-600 hover:underline">7-day exam revision plan</a> or print the <a href="/printables/finals-revision-checklist" class="text-blue-600 hover:underline">finals revision checklist</a>.</p>
     </div>
   </div>
+  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What grade do I need on my final?", "acceptedAnswer": {"@type": "Answer", "text": "Required score = (desired grade - current grade x (1 - final weight)) / final weight, with the final weight as a decimal. For example, at 82% with a final worth 30%, finishing with 85% needs (85 - 82 x 0.70) / 0.30 = 92% on the final."}}, {"@type": "Question", "name": "How do I calculate my semester grade?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply each quarter grade by its weight, add the final exam grade times its weight, and divide by the total weight. For example, quarters of 86% and 92% with an 80% final at 40/40/20 give 34.4 + 36.8 + 16 = 87.2%."}}, {"@type": "Question", "name": "What if I need more than 100% on the final?", "acceptedAnswer": {"@type": "Answer", "text": "The target grade is not reachable from the final alone, even with a perfect score. Check for extra credit, dropped assignments or a curve, and aim for the highest grade still reachable."}}]})} />
 </Layout>
