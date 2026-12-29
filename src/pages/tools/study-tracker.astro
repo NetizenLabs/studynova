@@ -5,29 +5,56 @@ import Layout from '../../layouts/Layout.astro';
 import StudyTracker from '../../components/tools/StudyTracker.jsx';
 ---
 
-<Layout 
-  title="Study Tracker — Free Online Study Hours Tracker | StudyNova" 
-  description="Free online study tracker: log study sessions and hours, see your daily and weekly totals, and build a consistent study habit. No sign-up."
+<Layout
+  title="Free Study Tracker Website — Log Study Hours Online | StudyNova"
+  description="Free study tracker website: log each study session by subject and hours, and see your today, this-week and total study hours. No sign-up; entries stay in your browser."
 >
   <div class="max-w-4xl mx-auto py-12">
     <div class="text-center mb-12">
-      <h1 class="text-4xl md:text-5xl font-extrabold text-navy mb-4">Study Hours Tracker</h1>
-      <p class="text-xl text-gray-600">Consistency is key. Log your hours and watch your effort compound.</p>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-navy mb-4">Free Study Tracker</h1>
+      <p class="text-xl text-gray-600">Log your study sessions and watch your hours add up — today, this week, and in total.</p>
     </div>
-    
+
     <StudyTracker client:only="react" />
-  
+
     <div class="mt-16 prose prose-blue max-w-none text-left">
-      <h2 class="text-2xl font-bold text-navy mb-4">How do I track my study hours online?</h2><p class="text-gray-600 mb-4"><strong>Quick answer:</strong> log each study session here as you finish it, then check your totals. Even <strong>2 focused hours a day adds up to 14 hours a week</strong> — tracking makes that consistency visible.</p>
+      <h2 class="text-2xl font-bold text-navy mb-4">A free study tracker website, no sign-up</h2>
+      <p class="text-gray-600 mb-4"><strong>Quick answer:</strong> this study tracker website is free and needs no account. After each session, enter the subject and how many hours you studied, then press <strong>Log</strong>. The tracker adds it to your <strong>today</strong>, <strong>this week</strong> (Monday to Sunday) and <strong>total</strong> hours, and keeps your recent sessions listed underneath. Even <strong>2 focused hours a day adds up to 14 hours a week</strong> — tracking makes that consistency visible instead of guessed.</p>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">How the study tracker works</h2>
+      <div class="overflow-x-auto mb-4">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b">
+              <th class="py-2 pr-4">Step</th>
+              <th class="py-2 pr-4">What you do</th>
+              <th class="py-2">What you see</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-600">
+            <tr class="border-b"><td class="py-2 pr-4">1. Study</td><td class="py-2 pr-4">Run a focused session, for example one 25-minute Pomodoro round.</td><td class="py-2">—</td></tr>
+            <tr class="border-b"><td class="py-2 pr-4">2. Log it</td><td class="py-2 pr-4">Enter the subject and the hours (0.5 for 30 minutes, 1.5 for 90 minutes).</td><td class="py-2">The session appears in Recent Sessions with its date.</td></tr>
+            <tr class="border-b"><td class="py-2 pr-4">3. Check totals</td><td class="py-2 pr-4">Glance at the three totals after logging.</td><td class="py-2">Hours today, hours this week (Mon–Sun), and your all-time total.</td></tr>
+            <tr><td class="py-2 pr-4">4. Fix mistakes</td><td class="py-2 pr-4">Hover a session and remove it if you logged it twice or mistyped.</td><td class="py-2">Totals update immediately.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-600 mb-4">Worked example: you log Biology 1.5 hours on Monday, Chemistry 1 hour on Tuesday, and Biology 2 hours on Thursday. Your this-week total reads <strong>4.5 hours</strong>, today reads <strong>2 hours</strong> on Thursday, and both sessions stay in your history for next week.</p>
+
+      <h2 class="text-2xl font-bold text-navy mt-10 mb-4">What should you track: hours or sessions?</h2>
+      <p class="text-gray-600 mb-4">Track both, in that order. Hours tell you whether your week matches your course load — a common planning rule is about 2 hours of study outside class for every credit hour, so a 12-credit semester suggests roughly 24 hours a week. Sessions tell you whether the habit is daily: five 1-hour sessions usually beat one 5-hour cram, because each session is another round of recall. If your weekly total is fine but all of it lands on Sunday, spread it out; if you study daily but the total is half your target, lengthen the sessions.</p>
+
       <h2 class="text-2xl font-bold text-navy mt-10 mb-4">Frequently asked questions</h2>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Is this study tracker really free?</h3>
+      <p class="text-gray-600 mb-4">Yes. The tracker is free, needs no sign-up or email, and runs in your browser. Log as many sessions as you like.</p>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">How many hours should I study per day?</h3>
       <p class="text-gray-600 mb-4">It varies by course load, but 2–4 focused hours daily outside class is a sustainable target for most full-time students. Short daily sessions beat one weekly cram.</p>
       <h3 class="font-bold text-gray-900 mt-6 mb-2">Does tracking study time actually help?</h3>
       <p class="text-gray-600 mb-4">Logging sessions makes effort visible, which helps you spot gaps, protect streaks, and plan revision before exams instead of guessing.</p>
-      <h3 class="font-bold text-gray-900 mt-6 mb-2">Is my study data private?</h3>
-      <p class="text-gray-600 mb-4">Your entries are stored in your own browser on this device, so use the same browser to keep your history.</p>
-      <p class="text-gray-600 mt-8">Time sessions with the <a href="/tools/study-timer" class="text-blue-600 hover:underline">Study Timer</a>, plan backwards from your exams with the <a href="/tools/exam-countdown" class="text-blue-600 hover:underline">Exam Countdown</a>, or browse <a href="/tools" class="text-blue-600 hover:underline">all free student tools</a>.</p>
+      <h3 class="font-bold text-gray-900 mt-6 mb-2">Where is my study data stored?</h3>
+      <p class="text-gray-600 mb-4">Your entries are stored in your own browser on this device, not on a server. Use the same browser to keep your history; clearing browser data will erase it.</p>
+      <p class="text-gray-600 mt-8">Time sessions with the <a href="/tools/study-timer" class="text-blue-600 hover:underline">Study Timer</a>, plan the week around them with our <a href="/blog/study-schedule" class="text-blue-600 hover:underline">study schedule guide</a> and <a href="/printables/weekly-planner" class="text-blue-600 hover:underline">weekly planner printable</a>, count down to exams with the <a href="/tools/exam-countdown" class="text-blue-600 hover:underline">Exam Countdown</a>, or browse <a href="/tools" class="text-blue-600 hover:underline">all free student tools</a>.</p>
     </div>
-    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many hours should I study per day?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by course load, but 2\u20134 focused hours daily outside class is a sustainable target for most full-time students. Short daily sessions beat one weekly cram."}}, {"@type": "Question", "name": "Does tracking study time actually help?", "acceptedAnswer": {"@type": "Answer", "text": "Logging sessions makes effort visible, which helps you spot gaps, protect streaks, and plan revision before exams instead of guessing."}}, {"@type": "Question", "name": "Is my study data private?", "acceptedAnswer": {"@type": "Answer", "text": "Your entries are stored in your own browser on this device, so use the same browser to keep your history."}}]})} />
+    <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this study tracker really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tracker is free, needs no sign-up or email, and runs in your browser. Log as many sessions as you like."}}, {"@type": "Question", "name": "How many hours should I study per day?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by course load, but 2–4 focused hours daily outside class is a sustainable target for most full-time students. Short daily sessions beat one weekly cram."}}, {"@type": "Question", "name": "Does tracking study time actually help?", "acceptedAnswer": {"@type": "Answer", "text": "Logging sessions makes effort visible, which helps you spot gaps, protect streaks, and plan revision before exams instead of guessing."}}, {"@type": "Question", "name": "Where is my study data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Your entries are stored in your own browser on this device, not on a server. Use the same browser to keep your history; clearing browser data will erase it."}}]})} />
   </div>
 </Layout>
