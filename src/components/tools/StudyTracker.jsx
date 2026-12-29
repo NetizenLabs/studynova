@@ -47,7 +47,15 @@ const StudyTracker = () => {
     setSessions(sessions.filter(s => s.id !== id));
   };
 
-  const totalHours = sessions.reduce((acc, curr) => acc + curr.hours, 0).toFixed(1);
+  const sumHours = (list) => list.reduce((acc, curr) => acc + curr.hours, 0).toFixed(1);
+  const totalHours = sumHours(sessions);
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dayOfWeek = (now.getDay() + 6) % 7; // Monday = 0
+  const startOfWeek = new Date(startOfToday);
+  startOfWeek.setDate(startOfToday.getDate() - dayOfWeek);
+  const todayHours = sumHours(sessions.filter(s => new Date(s.date) >= startOfToday));
+  const weekHours = sumHours(sessions.filter(s => new Date(s.date) >= startOfWeek));
 
   if (!isLoaded) return <div className="p-8 text-center text-gray-500">Loading tracker...</div>;
 
@@ -58,9 +66,19 @@ const StudyTracker = () => {
           <h3 className="font-sora text-2xl font-bold text-navy mb-2">Study Hours Tracker</h3>
           <p className="text-gray-500">Log your sessions. Data is saved locally in your browser.</p>
         </div>
-        <div className="bg-mint/10 border border-mint/20 px-6 py-4 rounded-2xl flex flex-col items-center min-w-[140px]">
-          <span className="text-xs font-bold uppercase tracking-wider text-mint mb-1">Total Hours</span>
-          <span className="font-sora text-4xl font-extrabold text-navy tabular-nums">{totalHours}</span>
+        <div className="flex gap-3">
+          <div className="bg-mint/10 border border-mint/20 px-4 py-4 rounded-2xl flex flex-col items-center min-w-[96px]">
+            <span className="text-xs font-bold uppercase tracking-wider text-mint mb-1">Today</span>
+            <span className="font-sora text-3xl font-extrabold text-navy tabular-nums">{todayHours}</span>
+          </div>
+          <div className="bg-mint/10 border border-mint/20 px-4 py-4 rounded-2xl flex flex-col items-center min-w-[96px]">
+            <span className="text-xs font-bold uppercase tracking-wider text-mint mb-1">This Week</span>
+            <span className="font-sora text-3xl font-extrabold text-navy tabular-nums">{weekHours}</span>
+          </div>
+          <div className="bg-mint/10 border border-mint/20 px-4 py-4 rounded-2xl flex flex-col items-center min-w-[96px]">
+            <span className="text-xs font-bold uppercase tracking-wider text-mint mb-1">Total Hours</span>
+            <span className="font-sora text-3xl font-extrabold text-navy tabular-nums">{totalHours}</span>
+          </div>
         </div>
       </div>
 

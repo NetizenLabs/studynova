@@ -4,16 +4,28 @@ import '../styles/global.css';
 interface Props {
 	title: string;
     filename: string;
+    description?: string;
+    howTo?: string;
+    relatedHref?: string;
+    relatedLabel?: string;
 }
 
-const { title, filename } = Astro.props;
+const { title, filename, description = "Free printable study planner from StudyNova. Print it or save it as a PDF.", howTo, relatedHref, relatedLabel } = Astro.props;
+let pathname = Astro.url.pathname;
+if (pathname.endsWith('/') && pathname.length > 1) pathname = pathname.slice(0, -1);
+const canonicalUrl = new URL(pathname, Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="StudyNova Printable Planner" />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
@@ -48,6 +60,14 @@ const { title, filename } = Astro.props;
 
         <!-- Spacer for fixed header -->
         <div class="h-16 no-print"></div>
+
+        {howTo && (
+            <section class="no-print w-full max-w-3xl px-6 pb-8 text-gray-600">
+                <h2 class="text-2xl font-bold text-[#0a2351] mb-3">How to use this printable</h2>
+                <p class="leading-relaxed mb-3">{howTo}</p>
+                <p class="leading-relaxed">Print it with the button above or save it as a PDF. It is free, with no sign-up.{relatedHref && relatedLabel && <> Pair it with the <a href={relatedHref} class="text-blue-600 font-semibold hover:underline">{relatedLabel}</a>.</>} Browse <a href="/printables" class="text-blue-600 font-semibold hover:underline">all free StudyNova printables</a> or the <a href="/tools" class="text-blue-600 font-semibold hover:underline">free student tools</a>.</p>
+            </section>
+        )}
 
         <!-- The actual printable A4 Paper area -->
         <!-- We use an ID here to target it with html2pdf -->
