@@ -2,11 +2,12 @@ import { useState } from 'react';
 
 const GpaCalculator = () => {
   const [courses, setCourses] = useState([
-    { id: Date.now() + 1, name: '', grade: 'A', points: '4.0' },
-    { id: Date.now() + 2, name: '', grade: 'B', points: '3.0' },
-    { id: Date.now() + 3, name: '', grade: 'C', points: '2.0' },
+    { id: Date.now() + 1, name: '', grade: 'A', points: '4.0', credits: '1', level: 'regular' },
+    { id: Date.now() + 2, name: '', grade: 'B', points: '3.0', credits: '1', level: 'regular' },
+    { id: Date.now() + 3, name: '', grade: 'C', points: '2.0', credits: '1', level: 'regular' },
   ]);
   const [gpa, setGpa] = useState(null);
+  const [weightedGpa, setWeightedGpa] = useState(null);
   const [errors, setErrors] = useState({});
 
   // Standard 4.0 scale
@@ -34,7 +35,7 @@ const GpaCalculator = () => {
   };
 
   const addCourse = () => {
-    setCourses([...courses, { id: Date.now(), name: '', grade: 'A', points: '4.0' }]);
+    setCourses([...courses, { id: Date.now(), name: '', grade: 'A', points: '4.0', credits: '1', level: 'regular' }]);
   };
 
   const updateCourse = (id, field, value) => {
@@ -71,21 +72,29 @@ const GpaCalculator = () => {
     setCourses(courses.filter(c => c.id !== id));
   };
 
+  const levelBonus = { regular: 0, honors: 0.5, ap: 1.0 };
+
   const calculateGpa = () => {
-    let totalPoints = 0;
-    let validCourses = 0;
+    let qualityPoints = 0;
+    let weightedQualityPoints = 0;
+    let totalCredits = 0;
     let newErrors = {};
 
     courses.forEach(course => {
       const pointsStr = String(course.points).trim();
-      
+      const credits = parseFloat(course.credits);
       if (pointsStr !== '') {
         const p = parseFloat(pointsStr);
         if (isNaN(p) || p < 0 || p > 4.0) {
           newErrors[course.id] = 'Invalid points (0.0 - 4.0)';
+        } else if (isNaN(credits) || credits <= 0 || credits > 10) {
+          newErrors[course.id] = 'Credits must be above 0 (use 1 if every class counts the same)';
         } else {
-          totalPoints += p;
-          validCourses++;
+          qualityPoints += p * credits;
+          // Common weighted rule: Honors +0.5, AP/IB +1.0, no bonus on an F, capped at 5.0.
+          const weighted = p === 0 ? 0 : Math.min(5.0, p + (levelBonus[course.level] || 0));
+          weightedQualityPoints += weighted * credits;
+          totalCredits += credits;
         }
       }
     });
@@ -94,21 +103,20 @@ const GpaCalculator = () => {
       setErrors(newErrors);
       return;
     }
-
-    if (validCourses === 0) {
+    if (totalCredits === 0) {
       setErrors({ general: 'Please enter grade points for at least one course.' });
       return;
     }
-
-    setGpa((totalPoints / validCourses).toFixed(2));
+    setGpa((qualityPoints / totalCredits).toFixed(2));
+    setWeightedGpa((weightedQualityPoints / totalCredits).toFixed(2));
     setErrors({});
   };
 
   return (
     <div className="bg-white p-6 md:p-8 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 w-full max-w-2xl mx-auto">
       <div className="mb-8">
-        <h3 className="font-sora text-2xl font-bold text-navy mb-2">GPA Calculator (Unweighted)</h3>
-        <p className="text-gray-500">Calculate your unweighted GPA. Letter grades and Grade Points are automatically synced.</p>
+        <h3 className="font-sora text-2xl font-bold text-navy mb-2">GPA Calculator — High School &amp; Middle School</h3>
+        <p className="text-gray-500">High school: set credits and level (Honors +0.5, AP/IB +1.0 for the weighted result). Middle school: leave every class at 1 credit and Regular — each class counts the same.</p>
         
         {errors.general && (
           <div className="mt-4 p-3 bg-red-50 text-red-600 rounded-xl text-sm transition-all duration-300">
@@ -164,6 +172,22 @@ const GpaCalculator = () => {
                 />
               </div>
 
+              <input
+                type="number" min="0.1" step="0.5" aria-label="Credits"
+                title="Credits (1 = full class, 0.5 = semester class; middle school: leave at 1)"
+                value={course.credits}
+                onChange={(e) => updateCourse(course.id, 'credits', e.target.value)}
+                className="w-20 border border-gray-200 rounded-xl px-3 py-3 bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-nova-blue/20 focus:border-nova-blue transition-all duration-200"
+              />
+              <select
+                aria-label="Course level" value={course.level}
+                onChange={(e) => updateCourse(course.id, 'level', e.target.value)}
+                className="border border-gray-200 rounded-xl px-3 py-3 bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-nova-blue/20 focus:border-nova-blue cursor-pointer font-medium"
+              >
+                <option value="regular">Regular</option>
+                <option value="honors">Honors</option>
+                <option value="ap">AP / IB</option>
+              </select>
               <button
                 onClick={() => removeCourse(course.id)}
                 className="p-3 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all duration-200 active:scale-95 group"
@@ -198,10 +222,13 @@ const GpaCalculator = () => {
 
       {gpa !== null && (
         <div className="mt-8 bg-mint/10 border border-mint/20 rounded-2xl p-8 text-center transition-all duration-400" style={{ transitionTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)' }}>
-          <p className="text-gray-600 mb-2 font-medium tracking-wide uppercase text-sm">Your Unweighted GPA</p>
+          <p className="text-gray-600 mb-2 font-medium tracking-wide uppercase text-sm">Your Unweighted GPA (4.0 scale)</p>
           <div className="font-sora text-6xl font-extrabold text-navy tracking-tight tabular-nums">
             {gpa}
           </div>
+          {weightedGpa !== null && weightedGpa !== gpa && (
+            <p className="text-gray-600 mt-3">Weighted GPA (Honors +0.5, AP/IB +1.0): <strong className="text-navy">{weightedGpa}</strong></p>
+          )}
         </div>
       )}
     </div>
